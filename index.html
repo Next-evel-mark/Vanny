@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOR MY LOVE VANNY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --pink-50: #fff5f8;
+      --pink-100: #ffe4ee;
+      --pink-200: #ffc6dc;
+      --pink-300: #ff99c2;
+      --pink-400: #ff66a3;
+      --pink-500: #e83e8c;
+      --pink-600: #c7246e;
+      --pink-800: #6e143f;
+      --rose-text: #4a1930;
+      --rose-muted: #7d405c;
+      --card-bg: rgba(255, 250, 252, 0.92);
+      --shadow-glow: 0 20px 50px rgba(232, 62, 140, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--rose-text);
+      background: radial-gradient(circle at top left, #ffd6e7 0%, #ffb3d1 35%, #ff8fc0 70%, #f76ca8 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating Hearts Background Canvas */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 255, 255, 0.45);
+      user-select: none;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 0 8px rgba(255, 102, 163, 0.35));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(var(--drift, 30px)) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Soft Glow Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: #ffe0ed;
+      top: -80px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: #ff4f9a;
+      bottom: -100px;
+      right: -80px;
+    }
+
+    /* ==================== COVER PAGE ==================== */
+    #cover-page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    #cover-page.hidden {
+      display: none;
+    }
+
+    #cover-page.fade-out {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+
+    .cover-card {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(255, 245, 249, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 34px;
+      padding: 58px 36px;
+      text-align: center;
+      box-shadow: var(--shadow-glow);
+      position: relative;
+      animation: cardEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #ffe3ef, #ffd1e5);
+      color: var(--pink-600);
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 62, 140, 0.22);
+      margin-bottom: 26px;
+    }
+
+    .heart-pulse {
+      display: inline-block;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.25);
+      }
+    }
+
+    .main-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.5rem, 6.5vw, 4.3rem);
+      font-weight: 700;
+      letter-spacing: 2px;
+      line-height: 1.12;
+      background: linear-gradient(135deg, #b81d65 0%, #e83e8c 50%, #ff5fa2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 18px;
+      text-shadow: 0 4px 20px rgba(232, 62, 140, 0.12);
+    }
+
+    .cover-subtitle {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      color: var(--pink-600);
+      margin-bottom: 38px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #ff5aa5 0%, #e83e8c 55%, #c7246e 100%);
+      color: #ffffff;
+      font-family: "Quicksand", sans-serif;
+      font-size: clamp(0.95rem, 2.5vw, 1.08rem);
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 20px 34px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(232, 62, 140, 0.42), 0 0 0 0 rgba(255, 102, 163, 0.55);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      animation: glowPulse 2.4s infinite;
+    }
+
+    @keyframes glowPulse {
+      0% {
+        box-shadow: 0 14px 32px rgba(232, 62, 140, 0.42), 0 0 0 0 rgba(255, 102, 163, 0.55);
+      }
+      70% {
+        box-shadow: 0 14px 32px rgba(232, 62, 140, 0.42), 0 0 0 16px rgba(255, 102, 163, 0);
+      }
+      100% {
+        box-shadow: 0 14px 32px rgba(232, 62, 140, 0.42), 0 0 0 0 rgba(255, 102, 163, 0);
+      }
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      filter: brightness(1.06);
+    }
+
+    .cta-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .cover-footer {
+      margin-top: 28px;
+      font-size: 0.9rem;
+      color: var(--rose-muted);
+      font-weight: 600;
+    }
+
+    /* ==================== LETTER PAGE (OPENED SITE) ==================== */
+    #letter-page {
+      display: none;
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      padding: 0 16px 80px;
+      animation: pageReveal 0.85s ease forwards;
+    }
+
+    #letter-page.active {
+      display: block;
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Reading Progress Bar */
+    .progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 228, 238, 0.6);
+      z-index: 50;
+      backdrop-filter: blur(4px);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff85b8, #e83e8c, #c7246e);
+      border-radius: 0 999px 999px 0;
+      transition: width 0.1s linear;
+    }
+
+    /* Top Sticky Bar */
+    .letter-topbar {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 4px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid rgba(232, 62, 140, 0.28);
+      color: var(--pink-600);
+      font-family: "Quicksand", sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid rgba(232, 62, 140, 0.22);
+      color: var(--pink-600);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+
+    /* Scrollable Letter Paper */
+    .letter-container {
+      max-width: 820px;
+      margin: 12px auto 0;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 30px;
+      padding: 56px 52px;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .letter-header {
+      text-align: center;
+      padding-bottom: 34px;
+      margin-bottom: 38px;
+      border-bottom: 2px dashed rgba(232, 62, 140, 0.24);
+    }
+
+    .letter-header .script-label {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.3rem, 5vw, 3.2rem);
+      color: var(--pink-500);
+      margin-bottom: 8px;
+    }
+
+    .letter-header h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+      color: var(--pink-800);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .letter-header .milestone {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--pink-600);
+      background: var(--pink-100);
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    .letter-body {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.22rem, 2.2vw, 1.38rem);
+      line-height: 1.92;
+      color: #3d1427;
+    }
+
+    .letter-body p {
+      margin-bottom: 26px;
+      text-align: left;
+    }
+
+    .letter-body p.salutation {
+      font-family: "Great Vibes", cursive;
+      font-size: 2.2rem;
+      color: var(--pink-600);
+      margin-bottom: 20px;
+    }
+
+    .letter-body p.first-para::first-letter {
+      font-size: 3.7rem;
+      font-weight: 700;
+      float: left;
+      line-height: 0.85;
+      padding-right: 12px;
+      padding-top: 6px;
+      color: var(--pink-500);
+    }
+
+    .section-divider {
+      text-align: center;
+      color: var(--pink-400);
+      font-size: 1.3rem;
+      letter-spacing: 10px;
+      margin: 34px 0;
+      user-select: none;
+    }
+
+    .highlight-quote {
+      background: linear-gradient(135deg, #fff0f6, #ffe3ee);
+      border-left: 4px solid var(--pink-500);
+      border-radius: 0 18px 18px 0;
+      padding: 22px 26px;
+      margin: 32px 0;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--pink-800);
+      box-shadow: 0 8px 22px rgba(232, 62, 140, 0.08);
+    }
+
+    .signature-block {
+      margin-top: 44px;
+      padding-top: 30px;
+      border-top: 2px dashed rgba(232, 62, 140, 0.24);
+      text-align: right;
+    }
+
+    .signature-block .closing-line {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--rose-muted);
+      margin-bottom: 8px;
+    }
+
+    .signature-block .mark-name {
+      font-family: "Great Vibes", cursive;
+      font-size: 3rem;
+      color: var(--pink-600);
+    }
+
+    .end-actions {
+      margin-top: 38px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .love-burst-btn {
+      background: linear-gradient(135deg, #ff66a3, #e83e8c);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 30px;
+      font-family: "Quicksand", sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(232, 62, 140, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .love-burst-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .kiss-toast {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--pink-600);
+      min-height: 24px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .kiss-toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 640px) {
+      .cover-card {
+        padding: 42px 22px;
+        border-radius: 26px;
+      }
+
+      .letter-container {
+        padding: 36px 22px;
+        border-radius: 22px;
+      }
+
+      .cta-btn {
+        width: 100%;
+        padding: 18px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="floating-bg" id="floating-bg"></div>
+
+  <!-- ==================== LANDING SITE ==================== -->
+  <main id="cover-page">
+    <section class="cover-card">
+      <div class="badge">
+        <span class="heart-pulse">&#10084;</span>
+        <span>From Mark To His Everything</span>
+        <span class="heart-pulse">&#10084;</span>
+      </div>
+
+      <h1 class="main-title">FOR MY LOVE VANNY</h1>
+      <p class="cover-subtitle">5+ Months of Love &amp; Forever To Go</p>
+
+      <button class="cta-btn" id="open-letter-btn" type="button">
+        <span>TAP TO SEE WHAT MARK HAS FOR YOU</span>
+        <span>&#10084;</span>
+      </button>
+
+      <p class="cover-footer">Made with all of Mark's heart, only for Vanny</p>
+    </section>
+  </main>
+
+  <!-- ==================== SECOND PAGE: SCROLLABLE 2000-WORD LOVE LETTER ==================== -->
+  <section id="letter-page" aria-hidden="true">
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="letter-topbar">
+      <button class="back-btn" id="back-to-cover-btn" type="button">&#8592; Back to Cover</button>
+      <div class="meta-pill" id="word-count-pill">2,000+ Words For Vanny &#10084;</div>
+    </div>
+
+    <article class="letter-container">
+      <header class="letter-header">
+        <div class="script-label">A Letter From Mark</div>
+        <h2>To The Best Choice I Have Ever Made</h2>
+        <span class="milestone">Celebrating 5+ Months Together &bull; Scroll Gently</span>
+      </header>
+
+      <div class="letter-body" id="letter-content">
+        <p class="salutation">My Dearest Vanny,</p>
+
+        <p class="first-para">
+          If you are reading these words right now, it means you tapped that button wondering what I had waiting for you on the other side. The truth is, no screen, no webpage, and no collection of letters on a glowing display could ever hold the full weight of what sits inside my heart whenever I think of you. Still, I wanted to build a quiet, pink-tinted corner of the world that belongs only to you—a space created out of gratitude, admiration, and the kind of love that keeps me smiling even when the day around me feels heavy. Before you scroll through a single paragraph further, take a slow breath and let me tell you something I hope you carry in your heart for as long as you live: choosing you, loving you, and walking beside you has been the single best choice I have ever made.
+        </p>
+
+        <p>
+          People talk about choices all the time as if life is just a long list of practical decisions—where to go, what to chase, how to spend a weekend, or which road to take when a fork appears in front of you. Most of those choices fade away after a week or a month. You make them, you adjust, and eventually you barely remember why you even hesitated. Loving you was never like that. From the moment you stepped into my life and began turning ordinary hours into memories I replay right before I fall asleep, choosing you felt less like taking a chance and more like finally coming home after wandering without a map. Every single day since then has only confirmed what my heart recognized long before my mind could ever put it into proper words.
+        </p>
+
+        <p>
+          When I say you are the best choice I have ever made, Vanny, I do not say it lightly or simply because it sounds sweet on a page. I mean it in the deepest, most grounded way a man can mean anything. I mean it because out of all the paths I could have walked and all the distractions I could have entertained, deciding to open my heart completely to you is the one decision that has brought clarity, warmth, peace, and genuine happiness into my world. You did not just add a pleasant moment to my routine—you changed the entire color of my days. Before you, hours could blur together quietly without leaving much behind. With you, even a simple message from your phone, a laugh over something silly, or five minutes of hearing your voice makes an entire day feel worth celebrating.
+        </p>
+
+        <div class="section-divider">&#10084; &#10084; &#10084;</div>
+
+        <p>
+          And now, look at where we are—more than five months down the line together. Five-plus months might sound like just a number on a calendar to anyone glancing from the outside, just pages turning one after another and weeks stacking quietly into months. To me, though, these past five and a half months of dating you have been one of the richest, sweetest, most meaningful chapters of my entire life. When I look back at day one and compare it to the closeness we share today, I feel nothing short of overwhelming gratitude. We have shared five-plus months of learning each other's hearts, five-plus months of morning check-ins and late-night conversations, and five-plus months of discovering all the wonderful details that make you uniquely, unmistakably Vanny.
+        </p>
+
+        <p>
+          Thank you, my love, for every single one of those days. Thank you for the patience you have shown me, for the warmth you carry so naturally everywhere you go, and for letting me into your world piece by piece. Dating you for over five months has taught me that real connection is not built only in grand, cinematic moments—it is built in the everyday rhythm of two people deciding, over and over again, to show up for each other. It is built in the way you check on me when my schedule gets overwhelming, the way your smile softens every worry sitting on my shoulders, and the comfort of knowing that no matter how chaotic the outside world becomes, I have you in my corner. Thank you for choosing me back every day through these five-plus months.
+        </p>
+
+        <p>
+          I often catch myself replaying the little memories we have already collected in this time together. I think about the moments when we laughed so hard it felt like time itself paused just to watch us. I think about the conversations that stretched deep into the night because neither of us wanted to be the first person to say goodnight. I think about those quiet pockets of peace where just knowing you are mine and I am yours felt like enough to make everything else right. Every month that has passed since we started dating has added another steady layer of certainty to what I feel inside. What began with excitement and butterflies has matured into something far deeper, steadier, and infinitely more precious than words alone can capture.
+        </p>
+
+        <blockquote class="highlight-quote">
+          "Out of every decision I have ever made in my life, loving you—and standing beside you through these five-plus months and counting—remains the choice my soul is proudest of."
+        </blockquote>
+
+        <p>
+          Do you know what amazes me most about you, Vanny? It is how effortlessly you make being with you feel both thrilling and peaceful at the exact same time. Most people bring only one or the other into your life—either excitement that leaves you constantly guessing, or a quiet calm that eventually feels ordinary. Somehow, you carry both without even trying. My heart still skips a beat whenever I see your name light up my screen, and yet talking to you feels like the safest place on earth. That rare balance is one of a thousand reasons why I know without a single shadow of doubt that giving you my heart was the smartest, truest, best choice I have ever made. You are not just someone I enjoy spending time with; you are someone my spirit genuinely rests with.
+        </p>
+
+        <p>
+          If someone sat me down and asked me to list everything I adore about you, I would run out of breath long before I ever ran out of reasons. I love your beauty—the kind that turns heads effortlessly wherever you walk, yes, but even more so the radiant beauty in your eyes when you talk about the things you care deeply about. I love your kindness, the gentle way you treat people around you, and the quiet strength you carry even when life asks a lot of you. I love your voice, your sense of humor, the thoughtful way your mind works, and all the little expressions you make when you are happy, teasing, or deep in thought. Maybe you do not realize anyone notices those small details, Vanny, but I notice them all. I notice the subtle shift in your tone when you are tired, the little things that instantly brighten your mood, and the tender heart tucked carefully behind your strength.
+        </p>
+
+        <p>
+          These five-plus months together have also opened my eyes to how much richer life becomes when you share it with the right person. You have inspired me in ways you may not even fully realize yet. Loving you makes me want to work harder, stand taller, listen better, and become the kind of man who always deserves the trust you place in his hands. You never had to pressure me or demand that from me—your presence in my life simply awakens the very best version of who I am. Whenever I think about my personal goals, my growth, and the future I am working to build, your name naturally weaves itself into every dream I picture. Being with you has given my ambition a warmer purpose, because every milestone feels twice as sweet when I imagine sharing the celebration with you.
+        </p>
+
+        <div class="section-divider">&#10084; &#10084; &#10084;</div>
+
+        <p>
+          Of course, no real relationship lasting five months—or fifty years—is made only of effortless, cloudless skies. What makes me cherish us even more deeply is knowing that what we have is authentic. We are two real, imperfect people learning how to love each other better with every passing week. There are days when busy schedules pull at our time, moments when communication asks for a little extra patience, and seasons when life outside our bubble feels loud. Yet every single time, choosing understanding over pride and choosing each other over passing frustration has brought us out closer on the other side. That is how I know what we share is not fragile. It is not a temporary spark that burns bright for a few weeks and disappears once the novelty fades; it is a steady flame that only grows warmer with time.
+        </p>
+
+        <p>
+          Vanny, I want you to pause right here while scrolling and let this truth sink deep into your heart: Mark loves you so, so much. I do not mean the casual, surface-level kind of love people toss around lightly in passing sentences. I mean a love that wakes up thinking about your happiness, carries your name and your peace in its quiet prayers, and cares for your wellbeing as fiercely as its own. I love you in the quiet stillness of early mornings, in the rush of busy afternoons, and in the calm hours right before sleep takes over. I love you when everything is easy and full of laughter, and I love you just as faithfully on the days when you feel stressed, quiet, or weighed down by the world. Nothing about my love for you is half-hearted or temporary. It is steady, it is sincere, and it belongs entirely to you.
+        </p>
+
+        <p>
+          And one day, Vanny, I am going to show you the true, full meaning of that love. Right now, words are doing everything they can to bridge the distance between what I feel inside my chest and what I can lay out before your eyes. While I will never stop telling you how deeply I adore you, I also know that real love is not meant to live only in messages or letters—it is meant to be proven over time through the way a man shows up, builds, protects, and stays true. One day, I will show you the meaning behind every single "I love you" I have ever spoken to you. You will not have to wonder what my love looks like in action, because you will live inside the warmth of it every single day.
+        </p>
+
+        <p>
+          One day, you will look back at these five-plus months—and maybe even pull up this pink little page I made for you—and smile knowing that every tender promise I whispered in our early months was only the foundation of something extraordinary. You will see the meaning of Mark's love in consistency that never wavers even when life gets busy, in loyalty that never asks you to doubt where you stand, and in care that wraps around you like a shield whenever storms try to roll through. You will see it in how fiercely I celebrate your victories, how gently I hold your hand through hard days, and how faithfully I keep choosing you long after the calendar has turned these five months into five years and beyond.
+        </p>
+
+        <blockquote class="highlight-quote">
+          "Mark loves you more than words on any screen could ever prove—and one day, through every action, promise kept, and future built together, I will show you the true meaning of it."
+        </blockquote>
+
+        <p>
+          When I picture our future together, I do not merely wish for good moments—I look forward to earning and building every one of them beside you. I want more months that turn proudly into anniversaries, more inside jokes that nobody else in the world could ever understand, more late-night talks where we dream out loud without limits, and more peaceful moments where simply sitting close together says everything words never need to explain. I want to watch you shine in everything you set your heart to achieve, cheering louder for you than anyone else in the front row of your life. Whatever dreams you hold close, Vanny, always remember that you have a partner in me who believes in you wholeheartedly and stands firmly on your side.
+        </p>
+
+        <p>
+          Thank you for being my peace, my joy, my favorite notification on any screen, and my proudest decision. Thank you for these unforgettable five-plus months of dating, for every smile you have placed on my face, and for trusting me with a piece of your heart. Never doubt how precious you are in my eyes, never doubt how deeply you are cherished, and never forget that no matter how much time passes or how far life carries us, my heart recognizes you as home. You are the best choice I have ever made, Vanny—yesterday, today, and for every tomorrow waiting ahead of us. Happy five-plus months to us, my sweet girl. Even when you reach the bottom of this scroll, remember that my love for you has no ending.
+        </p>
+
+        <div class="signature-block">
+          <div class="closing-line">Forever loving you, and always yours,</div>
+          <div class="mark-name">Mark &#10084;</div>
+        </div>
+
+        <div class="end-actions">
+          <button class="love-burst-btn" id="love-burst-btn" type="button">
+            Tap To Feel Mark's Love &#10084;
+          </button>
+          <div class="kiss-toast" id="kiss-toast"></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <script>
+    (function () {
+      const floatingBg = document.getElementById("floating-bg");
+      const coverPage = document.getElementById("cover-page");
+      const letterPage = document.getElementById("letter-page");
+      const openLetterBtn = document.getElementById("open-letter-btn");
+      const backToCoverBtn = document.getElementById("back-to-cover-btn");
+      const progressBar = document.getElementById("progress-bar");
+      const loveBurstBtn = document.getElementById("love-burst-btn");
+      const kissToast = document.getElementById("kiss-toast");
+      const letterContent = document.getElementById("letter-content");
+      const wordCountPill = document.getElementById("word-count-pill");
+
+      // Calculate exact word count of the letter body for the subtle top pill
+      const textOnly = letterContent.innerText
+        .replace(/Tap To Feel Mark's Love.*$/s, "")
+        .trim();
+      const words = textOnly.split(/\s+/).filter(Boolean).length;
+      wordCountPill.textContent = words.toLocaleString() + " Words From Mark \u2764";
+
+      // Create continuous floating pink/white hearts
+      const heartSymbols = ["\u2764", "\u2665", "\u2763", "\uD83D\uDC97", "\uD83D\uDC96"];
+      function spawnHeart(burst = false) {
+        const heart = document.createElement("span");
+        heart.className = "bg-heart";
+        heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (burst ? 18 + Math.random() * 24 : 12 + Math.random() * 18) + "px";
+        heart.style.setProperty("--drift", (Math.random() * 90 - 45) + "px");
+        heart.style.animationDuration = (burst ? 3.5 + Math.random() * 3 : 6 + Math.random() * 7) + "s";
+        floatingBg.appendChild(heart);
+        setTimeout(() => heart.remove(), 13500);
+      }
+
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => spawnHeart(false), i * 250);
+      }
+      setInterval(() => spawnHeart(false), 650);
+
+      function openLetterView(pushHash = true) {
+        coverPage.classList.add("fade-out");
+        setTimeout(() => {
+          coverPage.classList.add("hidden");
+          coverPage.classList.remove("fade-out");
+          letterPage.classList.add("active");
+          letterPage.setAttribute("aria-hidden", "false");
+          document.title = "Mark's Love Letter For Vanny";
+          if (pushHash) {
+            history.pushState({ view: "letter" }, "", "#love-letter-for-vanny");
+          }
+          window.scrollTo({ top: 0, behavior: "instant" });
+          for (let i = 0; i < 16; i++) {
+            setTimeout(() => spawnHeart(true), i * 70);
+          }
+        }, 420);
+      }
+
+      function openCoverView(pushHash = true) {
+        letterPage.classList.remove("active");
+        letterPage.setAttribute("aria-hidden", "true");
+        coverPage.classList.remove("hidden");
+        document.title = "FOR MY LOVE VANNY";
+        progressBar.style.width = "0%";
+        if (pushHash) {
+          history.pushState({ view: "cover" }, "", "#");
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      openLetterBtn.addEventListener("click", () => openLetterView(true));
+      backToCoverBtn.addEventListener("click", () => openCoverView(true));
+
+      // Handle browser back/forward button smoothly
+      window.addEventListener("popstate", () => {
+        if (window.location.hash === "#love-letter-for-vanny") {
+          openLetterView(false);
+        } else {
+          openCoverView(false);
+        }
+      });
+
+      if (window.location.hash === "#love-letter-for-vanny") {
+        coverPage.classList.add("hidden");
+        letterPage.classList.add("active");
+        letterPage.setAttribute("aria-hidden", "false");
+        document.title = "Mark's Love Letter For Vanny";
+      }
+
+      // Reading progress bar while scrolling
+      window.addEventListener("scroll", () => {
+        if (!letterPage.classList.contains("active")) return;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = percent + "%";
+      });
+
+      // Sweet bottom button interaction
+      const sweetMessages = [
+        "I love you endlessly, Vanny — Mark \u2764",
+        "5+ months down, forever to go with my favorite girl \uD83D\uDC96",
+        "You are the best choice I ever made, my love \uD83C\uDF38",
+        "One day I will show you the full meaning of my love \u2764"
+      ];
+      let msgIndex = 0;
+
+      loveBurstBtn.addEventListener("click", () => {
+        for (let i = 0; i < 24; i++) {
+          setTimeout(() => spawnHeart(true), i * 45);
+        }
+        kissToast.textContent = sweetMessages[msgIndex % sweetMessages.length];
+        kissToast.classList.add("show");
+        msgIndex++;
+      });
+    })();
+  </script>
+</body>
+</html>
